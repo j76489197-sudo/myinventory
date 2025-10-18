@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gráfica de la Función Tangente</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Gráfica de la Función Tangente</h1>
+    <canvas id="tangentChart" width="800" height="400"></canvas>
+    <script>
+        // Generar datos para la función tangente
+        const labels = [];
+        const data = [];
+        for (let x = -Math.PI; x <= Math.PI; x += 0.1) {
+            labels.push(x.toFixed(2));
+            data.push(Math.tan(x));
+        }
+
+        // Configuración de la gráfica
+        const ctx = document.getElementById('tangentChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'f(x) = tan(x)',
+                    data: data,
+                    borderColor: 'blue',
+                    borderWidth: 2,
+                    fill: false,
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'x (radianes)'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'f(x)'
+                        },
+                        min: -10,
+                        max: 10
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
